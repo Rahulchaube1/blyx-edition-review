@@ -2,7 +2,9 @@
 
 Keep editorial approval tied to the submitted revision even when an author edits during review.
 
-Publishing and collaboration · framework · 0.1.1
+Publishing and collaboration · framework · 0.1.2
+
+Framework bird: King eider drake.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- submit 3 revise 4 approve 4 publish 4
 ## Try the published project
 
 ```sh
-nest demo edition_review@0.1.1
+nest demo edition_review@0.1.2
 blyxc native-run edition_review-demo/main.blyx
 ```
 
-Install with `nest add edition_review@0.1.1` and import `vendor::edition_review::edition_review`.
+Install with `nest add edition_review@0.1.2` and import `vendor::edition_review::edition_review`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

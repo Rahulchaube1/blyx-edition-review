@@ -1,10 +1,12 @@
 # Edition Review
 
-![Package logo](vendor/edition_review/assets/logo.png)
+![King eider drake](vendor/edition_review/assets/logo.png)
 
 Keep editorial approval tied to the submitted revision even when an author edits during review.
 
-Publishing and collaboration · framework · 0.1.1
+Publishing and collaboration · framework · 0.1.2
+
+Framework bird: King eider drake.
 
 ## Drive the workflow
 
@@ -37,10 +39,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo edition_review@0.1.1
+nest demo edition_review@0.1.2
 blyxc native-run edition_review-demo/main.blyx
 ```
 
-Install with `nest add edition_review@0.1.1` and import `vendor::edition_review::edition_review`.
+Install with `nest add edition_review@0.1.2` and import `vendor::edition_review::edition_review`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

@@ -2,7 +2,7 @@
   "name": "blyx-edition-review",
   "displayName": "Edition Review for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Keep editorial approval tied to the submitted revision even when an author edits during review.",
   "license": "MIT",
   "engines": {
