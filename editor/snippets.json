@@ -1,0 +1,27 @@
+{
+  "edition_review_start": {
+    "prefix": "edition_review_start",
+    "body": "edition_review_start()",
+    "description": "Edition Review \u00b7 Keep editorial approval tied to the submitted revision even when an author edits during review."
+  },
+  "edition_review_step": {
+    "prefix": "edition_review_step",
+    "body": "edition_review_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Edition Review \u00b7 Keep editorial approval tied to the submitted revision even when an author edits during review."
+  },
+  "edition_review_command": {
+    "prefix": "edition_review_command",
+    "body": "edition_review_command(${1:snapshot})",
+    "description": "Edition Review \u00b7 Keep editorial approval tied to the submitted revision even when an author edits during review."
+  },
+  "edition_review_replay": {
+    "prefix": "edition_review_replay",
+    "body": "edition_review_replay(${1:events}, ${2:values})",
+    "description": "Edition Review \u00b7 Keep editorial approval tied to the submitted revision even when an author edits during review."
+  },
+  "Import edition_review": {
+    "prefix": "use_edition_review",
+    "body": "use vendor::edition_review::edition_review;",
+    "description": "Import the installed Edition Review module"
+  }
+}

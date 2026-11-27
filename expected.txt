@@ -1,0 +1,5 @@
+request_review
+replace_draft
+reject
+queue_publication
+announce
