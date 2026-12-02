@@ -1,0 +1,56 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use edition_review;
+
+pub fn edition_review_verify_install() -> i64 {
+    let mut state = edition_review_start();
+    state = edition_review_step(state, "submit", 3.0);
+    if (edition_review_command(state)) != "request_review" { return 1; }
+    state = edition_review_step(state, "revise", 4.0);
+    if (edition_review_command(state)) != "replace_draft" { return 2; }
+    state = edition_review_step(state, "approve", 3.0);
+    if (edition_review_command(state)) != "reject" { return 3; }
+    state = edition_review_step(state, "approve", 4.0);
+    if (edition_review_command(state)) != "queue_publication" { return 4; }
+    state = edition_review_step(state, "publish", 4.0);
+    if (edition_review_command(state)) != "announce" { return 5; }
+    if (len(edition_review_step([], "bad", 0.0))) != 0 { return 6; }
+    if (edition_review_command(edition_review_step(edition_review_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(edition_review_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "submit");
+    events = args_push(events, "revise");
+    events = args_push(events, "approve");
+    events = args_push(events, "publish");
+    if (edition_review_command(edition_review_replay(events, [3, 4, 4, 4]))) != "announce" { return 9; }
+    let branch_0 = edition_review_step([0, 0, 0], "submit", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && edition_review_command(branch_0) == "request_review") != true { return 10; }
+    let branch_1 = edition_review_step([1, 0, 0], "revise", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && edition_review_command(branch_1) == "replace_draft") != true { return 11; }
+    let branch_2 = edition_review_step([1, 0, 0], "approve", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && edition_review_command(branch_2) == "queue_publication") != true { return 12; }
+    let branch_3 = edition_review_step([2, 0, 0], "publish", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && edition_review_command(branch_3) == "announce") != true { return 13; }
+    let branch_4 = edition_review_step([1, 0, 0], "reject", 0.0);
+    if (at(branch_4, 0) == 0.0 && at(branch_4, 1) == 0.0 && edition_review_command(branch_4) == "return_draft") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn edition_review_check_name(code: i64) -> str {
+    if code == 1 { return "submit 3.0: request_review"; }
+    if code == 2 { return "revise 4.0: replace_draft"; }
+    if code == 3 { return "approve 3.0: reject"; }
+    if code == 4 { return "approve 4.0: queue_publication"; }
+    if code == 5 { return "publish 4.0: announce"; }
+    if code == 6 { return "len(edition_review_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "edition_review_command(edition_review_step(edition_review_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(edition_review_replay(args_new(), [1]))"; }
+    if code == 9 { return "edition_review_command(edition_review_replay(events, [3, 4, 4, 4]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && edition_review_command(branch_0) == \"request_review\""; }
+    if code == 11 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && edition_review_command(branch_1) == \"replace_draft\""; }
+    if code == 12 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && edition_review_command(branch_2) == \"queue_publication\""; }
+    if code == 13 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && edition_review_command(branch_3) == \"announce\""; }
+    if code == 14 { return "at(branch_4, 0) == 0.0 && at(branch_4, 1) == 0.0 && edition_review_command(branch_4) == \"return_draft\""; }
+    ""
+}
