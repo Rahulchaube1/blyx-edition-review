@@ -1,0 +1,13 @@
+use std::cli;
+use edition_review;
+use batch;
+
+fn main() {
+    let first = edition_review_replay_chunk(edition_review_start(), args_push(args_push(args_new(), "submit"), "unrecognized"), [3.0, 0]);
+    let checkpoint = edition_review_resume(first);
+    let tail = edition_review_replay_chunk(checkpoint, args_push(args_push(args_push(args_new(), "revise"), "approve"), "publish"), [4.0, 4.0, 4.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(edition_review_command(checkpoint));
+    println!(edition_review_command(edition_review_resume(tail)));
+}
